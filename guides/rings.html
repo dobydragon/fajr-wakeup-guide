@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رنّات الفجر — سؤال وجواب</title>
+<style>
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Black.ttf"); font-weight: 900; }
+
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+
+  :root {
+    --ink: #1b2433;
+    --muted: #5b6678;
+    --navy: #13294b;
+    --dawn: #e8933a;
+    --dawn-soft: #fdf1e3;
+    --sky-soft: #eef4fb;
+    --line: #dfe5ee;
+    --good: #1f7a55;
+    --bad: #b3412f;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Cairo", sans-serif;
+    font-size: 10.6pt;
+    line-height: 1.7;
+    color: var(--ink);
+    background: #fff;
+  }
+  .page { max-width: 180mm; margin: 0 auto; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(160deg, #0f2140 0%, #1d3a68 62%, #c9773a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px 26px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .moon {
+    position: absolute; left: 26px; top: 22px;
+    width: 46px; height: 46px; border-radius: 50%;
+    box-shadow: -10px 6px 0 0 #f6d9a8;
+    transform: rotate(-20deg);
+  }
+  .hero h1 { margin: 0; font-size: 26pt; font-weight: 900; line-height: 1.35; }
+  .hero p { margin: 4px 0 0; font-size: 11.5pt; opacity: .92; }
+
+  .hello {
+    margin: 16px 2px 6px;
+    font-size: 11pt;
+  }
+
+  /* Summary box */
+  .summary {
+    background: var(--dawn-soft);
+    border: 1px solid #f3d3ad;
+    border-radius: 12px;
+    padding: 12px 18px 10px;
+    margin: 10px 0 6px;
+    break-inside: avoid;
+  }
+  .summary h2 { margin: 0 0 4px; font-size: 13pt; font-weight: 800; color: #8a4a12; }
+  .summary ul { margin: 0; padding: 0 18px 0 0; }
+  .summary li { margin: 1px 0; }
+
+  .flow {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin: 10px 0 4px; flex-wrap: wrap;
+  }
+  .flow span {
+    background: #fff; border: 1px solid #f0c48f; border-radius: 999px;
+    padding: 2px 12px; font-weight: 700; font-size: 10pt; color: #7a3f0c;
+  }
+  .flow i { font-style: normal; color: #c9773a; font-weight: 900; }
+
+  /* Sections */
+  h2.sec {
+    font-size: 14pt; font-weight: 900; color: var(--navy);
+    margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 2px solid var(--line);
+    break-after: avoid;
+  }
+
+  /* Q&A cards */
+  .qa {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 16px 8px;
+    margin: 0 0 8px;
+    break-inside: avoid;
+    background: #fff;
+  }
+  .qa.long { break-inside: auto; }
+  pre.long { break-inside: auto; }
+  .q {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-weight: 800; font-size: 11.6pt; color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .q .tag {
+    flex: none;
+    background: var(--navy); color: #fff;
+    border-radius: 8px; padding: 0 9px;
+    font-size: 10pt; font-weight: 800; line-height: 1.9;
+    margin-top: 2px;
+  }
+  .a { padding-right: 2px; }
+  .a p { margin: 3px 0; }
+  .a ul { margin: 3px 0; padding: 0 20px 0 0; }
+  .a li { margin: 1px 0; }
+  .yes { color: var(--good); font-weight: 800; }
+  .no  { color: var(--bad);  font-weight: 800; }
+  .note {
+    background: var(--sky-soft); border-radius: 8px;
+    padding: 5px 12px; margin: 6px 0 2px; font-size: 10pt;
+  }
+  .warn {
+    background: #fdecea; border-radius: 8px; color: #7d2a1e;
+    padding: 5px 12px; margin: 6px 0 2px; font-size: 10pt;
+  }
+
+  code, .ltr {
+    direction: ltr; unicode-bidi: isolate;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 8.8pt;
+    background: #f1f3f7; border-radius: 4px; padding: 0 4px;
+  }
+  pre {
+    direction: ltr; text-align: left;
+    background: #0f1b2d; color: #e3e9f2;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 8.3pt; line-height: 1.6;
+    margin: 6px 0 4px;
+    white-space: pre;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  pre .c { color: #8fa3bf; }
+  pre .k { color: #f2a65a; }
+  pre .s { color: #9fd39a; }
+
+  .codehead { font-size: 9.5pt; color: var(--muted); margin: 8px 0 0; font-weight: 700; }
+
+  .steps { margin: 4px 0; }
+  .steps div { margin: 2px 0; }
+  .n { font-weight: 900; color: var(--dawn); }
+
+  table.time {
+    border-collapse: collapse; margin: 6px 0 2px; font-size: 10pt;
+  }
+  table.time td { padding: 2px 14px; border-bottom: 1px solid var(--line); }
+  table.time td:last-child { font-weight: 800; color: var(--navy); }
+
+  /* Checklist */
+  .check {
+    border: 2px solid var(--good); border-radius: 12px;
+    padding: 10px 18px; margin-top: 8px; break-inside: avoid;
+  }
+  .check h3 { margin: 0 0 4px; color: var(--good); font-size: 12.5pt; font-weight: 900; }
+  .check div { margin: 3px 0; }
+  .box {
+    display: inline-block; width: 13px; height: 13px;
+    border: 2px solid var(--good); border-radius: 3px;
+    margin-left: 8px; vertical-align: -2px;
+  }
+
+  .footer {
+    text-align: center; color: var(--muted); font-size: 9.5pt;
+    margin: 8px 0 0;
+  }
+
+  /* ---- website only (hidden in the PDF) ---- */
+  .updated { margin: 8px 0 0; font-size: 9.5pt; opacity: .85; }
+  .webnav { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin: 0 0 12px; font-size: 10.5pt; }
+  .webnav a { color: var(--navy); font-weight: 700; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; background: #fff; }
+  .webnav a.dl { background: var(--navy); color: #fff; border-color: var(--navy); }
+  @media print { .webnav { display: none; } }
+  @media screen {
+    body { background: #f4f6fa; padding: 16px 12px 40px; }
+    .page { background: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    pre { overflow-x: auto; }
+  }
+  @media screen and (max-width: 640px) {
+    body { font-size: 15px; padding: 8px 6px 30px; }
+    .page { padding: 12px; }
+    .hero h1 { font-size: 26px; }
+    table.t td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="webnav"><a href="../">→ الرجوع للموقع</a><a class="dl" href="../pdf/fajr-rings-guide.pdf" download>⬇ حمّل PDF</a></nav>
+
+  <div class="hero">
+    <div class="moon"></div>
+    <h1>رنّات الفجر</h1>
+    <p>إزاي موبايلك يرن على صحابك واحد ورا التاني وقت الفجر — سؤال وجواب</p>
+    <p class="updated">آخر تحديث: ٢٢ ديسمبر ٢٠٢٦</p>
+  </div>
+
+  <p class="hello">
+    أهلاً 👋<br>
+    الدليل ده بيجاوب على سؤال: "إزاي أعمل تطبيق يرن على صحابي وقت الفجر عشان يصحوا؟"<br>
+    مكتوب سؤال وجواب عشان يبقى سهل، وكل سؤال لوحده.
+  </p>
+
+  <div class="summary">
+    <h2>الخلاصة في سطور</h2>
+    <ul>
+      <li><span class="yes">الفكرة تنفع</span> على أندرويد.</li>
+      <li>الموبايل بيعمل اللي إنت بتعمله بإيدك بالظبط:</li>
+    </ul>
+    <div class="flow">
+      <span>يتصل بأول رقم</span><i>←</i>
+      <span>يسيبه يرن ١٥ ثانية</span><i>←</i>
+      <span>يقفل</span><i>←</i>
+      <span>يستنى ٥ ثواني</span><i>←</i>
+      <span>اللي بعده</span>
+    </div>
+    <ul>
+      <li>مش محتاج الكونتاكتس ولا سجل المكالمات خالص.</li>
+      <li>أسهل حل من غير برمجة: تطبيق <b>Tasker</b>.</li>
+      <li>لو هتعمله تطبيق بنفسك: <b>Kotlin</b>، وإذنين (permissions) بس.</li>
+    </ul>
+  </div>
+
+  <!-- ===================== القسم الأول ===================== -->
+  <h2 class="sec">أولاً: الفكرة نفسها</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١</span><span>هو ينفع الموبايل يرن على الناس لوحده؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه، على أندرويد ينفع.</span></p>
+      <p>التطبيق بيطلب الرقم، يستنى شوية، يقفل، ويطلب اللي بعده.</p>
+      <p><span class="no">على الآيفون لأ.</span> أبل مش بتسمح لأي تطبيق إنه يتصل أو يقفل مكالمة لوحده.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢</span><span>طب ليه مايرنش على الكل في نفس اللحظة؟</span></div>
+    <div class="a">
+      <p>لأن الخط الواحد بيعمل مكالمة واحدة بس في المرة.</p>
+      <p>عشان كده الرنّات بتمشي بالدور، واحد ورا التاني. وده أصلاً اللي إنت عايزه.</p>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س٣</span><span>ليه المحاولات اللي فاتت ما نجحتش؟</span></div>
+    <div class="a">
+      <p>غالباً بسبب واحدة من دول:</p>
+      <ul>
+        <li><b>كنت بتحاول توصل للكونتاكتس أو سجل المكالمات.</b> إنت مش محتاجهم أصلاً (شوف س٦). وجوجل بلاي بيرفض أي تطبيق بيطلب سجل المكالمات، إلا في حالات قليلة جداً، زي تطبيق الاتصال الأساسي في الموبايل.</li>
+        <li><b>الإذن مكتوب في الـ Manifest بس.</b> لازم كمان تطلبه من اليوزر وهو فاتح التطبيق (runtime permission). من غيره أندرويد بيرفض، والتطبيق ممكن يقفل (crash).</li>
+        <li><b>التجربة كانت على Expo Go أو emulator.</b> الاتنين مش هينفعوا هنا. لازم موبايل حقيقي فيه خط.</li>
+        <li><b>التطبيق كان في الخلفية والموبايل نايم.</b> أندرويد بيوقّف الحاجات اللي في الخلفية عشان يوفّر البطارية (شوف س١٢).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== القسم التاني ===================== -->
+  <h2 class="sec">ثانياً: الرنّة نفسها</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٤</span><span>الرنّة تبقى كام ثانية؟ ثانيتين كفاية؟</span></div>
+    <div class="a">
+      <p><span class="no">لأ، ثانيتين قليل جداً.</span></p>
+      <p>لما بتطلب رقم، الشبكة بتاخد كام ثانية لحد ما موبايل صاحبك يبدأ يرن.</p>
+      <p>لو قفلت بعد ثانيتين، غالباً موبايله مش هيرن خالص، ومش هيلاقي "مكالمة فائتة".</p>
+      <div class="note">ابدأ بـ <b>١٥ ثانية</b> من لحظة ما تتصل. جرّب على موبايل حد قريب منك، ونزّل الرقم شوية شوية لحد ما تعرف أقل وقت بيرن عنده مضبوط.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٥</span><span>هياخد وقت قد إيه على كل الناس؟</span></div>
+    <div class="a">
+      <p>كل واحد تقريباً ٢٠ ثانية (١٥ رنّة + ٥ راحة).</p>
+      <table class="time">
+        <tr><td>١٠ أشخاص</td><td>حوالي ٣ دقايق ونص</td></tr>
+        <tr><td>٣٠ شخص</td><td>حوالي ١٠ دقايق</td></tr>
+        <tr><td>١٠٠ شخص</td><td>حوالي ٣٥ دقيقة</td></tr>
+      </table>
+      <p>لو العدد كبير، قسّمهم على أكتر من موبايل أو أكتر من خط.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٦</span><span>محتاج أوصل للكونتاكتس أو سجل المكالمات؟</span></div>
+    <div class="a">
+      <p><span class="no">لأ خالص.</span></p>
+      <p>اكتب الأرقام في قايمة جوه التطبيق، والتطبيق يمشي عليها بالترتيب.</p>
+      <p>ولو حابب تختار رقم من الكونتاكتس: أندرويد فيه شاشة اختيار جاهزة (Contact Picker). اليوزر بيختار بنفسه، ومش محتاجة أي إذن.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٧</span><span>لو حد رد على الرنّة؟</span></div>
+    <div class="a">
+      <p>التطبيق هيقفل برضه بعد الـ ١٥ ثانية.</p>
+      <p>بس ساعتها المكالمة اتفتحت، فممكن تتحسب عليك.</p>
+      <p>لو محدش رد، المكالمة الفائتة عادةً مش بتتحسب.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٨</span><span>لو الموبايل فيه خطين؟</span></div>
+    <div class="a">
+      <p>اختار خط ثابت للمكالمات من إعدادات الموبايل.</p>
+      <p>لو سبتها على "اسأل كل مرة"، أندرويد هيسأل "تتصل من أنهي خط؟" والرنّات هتقف مستنياك تدوس.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٩</span><span>والفجر بيتغير كل يوم، أعمل إيه؟</span></div>
+    <div class="a">
+      <p>عندك ٣ حلول، من الأسهل للأصعب:</p>
+      <div class="steps">
+        <div><span class="n">(١)</span> حط الميعاد بإيدك بعد الأذان بـ ٥ دقايق، وعدّله مرة كل أسبوع. ده كفاية جداً كبداية.</div>
+        <div><span class="n">(٢)</span> التطبيق يحسب الفجر لوحده بمكتبة <b>Adhan</b>، بطريقة الهيئة المصرية. شغالة من غير نت.</div>
+        <div><span class="n">(٣)</span> يجيب الميعاد كل يوم من الإنترنت من <code>api.aladhan.com</code> (الرقم <code>method=5</code> = الهيئة المصرية).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== القسم التالت ===================== -->
+  <h2 class="sec">ثالثاً: تنفّذها إزاي</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٠</span><span>إيه أسهل طريقة من غير ما أبرمج حاجة؟</span></div>
+    <div class="a">
+      <p>تطبيق <b>Tasker</b> على أندرويد (مدفوع بسعر بسيط). بتعمل فيه "مهمة" (Task) كده:</p>
+<pre><span class="k">For</span>       Variable: %num   Items: <span class="s">01000000001,01000000002,01000000003</span>
+  <span class="k">Call</span>    Number: %num     Auto Dial: On     <span class="c">// call</span>
+  <span class="k">Wait</span>    Seconds: 15                        <span class="c">// let it ring</span>
+  <span class="k">End Call</span>                                   <span class="c">// hang up</span>
+  <span class="k">Wait</span>    Seconds: 5                         <span class="c">// rest</span>
+<span class="k">End For</span></pre>
+      <div class="steps">
+        <div><span class="n">(١)</span> اكتب أرقام صحابك مكان الأرقام اللي في السطر الأول، وبينهم فاصلة.</div>
+        <div><span class="n">(٢)</span> اعمل <b>Profile</b> من نوع <b>Time</b> على ميعاد الفجر، واربطه بالمهمة دي.</div>
+        <div><span class="n">(٣)</span> أول مرة هيطلب إذن <b>Phone</b> (الاتصال وإدارة المكالمات). وافق.</div>
+        <div><span class="n">(٤)</span> من إعدادات الموبايل، شيل Tasker من توفير البطارية (Battery optimization).</div>
+      </div>
+      <div class="warn">جرّبه الأول على رقمين بتوعك. أمر قفل المكالمة (End Call) ممكن يشتغل على موبايل ومايشتغلش على موبايل تاني.</div>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١١</span><span>عايز أعمله تطبيق بنفسي. أبدأ إزاي؟</span></div>
+    <div class="a">
+      <p>اعمله <b>Kotlin</b> (أندرويد native). ده أضمن من Flutter أو React Native في الحتة دي بالذات.</p>
+      <p>الفكرة كلها ٣ خطوات:</p>
+      <div class="steps">
+        <div><span class="n">(١)</span> اطلب إذنين من اليوزر: <code>CALL_PHONE</code> عشان يتصل، و<code>ANSWER_PHONE_CALLS</code> عشان يقفل.</div>
+        <div><span class="n">(٢)</span> استنى لحد ميعاد الفجر.</div>
+        <div><span class="n">(٣)</span> لف على الأرقام: اتصل ← استنى ١٥ ← اقفل ← استنى ٥ ← اللي بعده.</div>
+      </div>
+      <p class="codehead">AndroidManifest.xml</p>
+<pre>&lt;<span class="k">uses-permission</span> android:name=<span class="s">"android.permission.CALL_PHONE"</span> /&gt;
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">"android.permission.ANSWER_PHONE_CALLS"</span> /&gt;</pre>
+      <p class="codehead">MainActivity.kt — minSdk 28 (Android 9)</p>
+<pre class="long"><span class="c">// imports: Alt+Enter in Android Studio</span>
+<span class="k">class</span> MainActivity : ComponentActivity() {
+
+    <span class="k">private val</span> numbers = listOf(<span class="s">"01000000001"</span>, <span class="s">"01000000002"</span>) <span class="c">// your list</span>
+
+    <span class="k">override fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="k">super</span>.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) <span class="c">// screen stays on</span>
+
+        ActivityCompat.requestPermissions(<span class="k">this</span>, arrayOf(
+            Manifest.permission.CALL_PHONE,          <span class="c">// to call</span>
+            Manifest.permission.ANSWER_PHONE_CALLS   <span class="c">// to hang up</span>
+        ), 1)
+
+        lifecycleScope.launch {
+            <span class="k">while</span> (<span class="k">true</span>) {
+                delay(msUntil(4, 40))   <span class="c">// wait until 4:40 AM (change it)</span>
+                ringAll()
+            }
+        }
+    }
+
+    @SuppressLint(<span class="s">"MissingPermission"</span>) <span class="c">// permissions requested above</span>
+    <span class="k">private suspend fun</span> ringAll() {
+        <span class="k">val</span> telecom = getSystemService(TelecomManager::<span class="k">class</span>.java)
+        <span class="k">for</span> (n <span class="k">in</span> numbers) {
+            telecom.placeCall(Uri.fromParts(<span class="s">"tel"</span>, n, <span class="k">null</span>), Bundle()) <span class="c">// call</span>
+            delay(15_000)                                              <span class="c">// ring 15s</span>
+            @Suppress(<span class="s">"DEPRECATION"</span>) telecom.endCall()                 <span class="c">// hang up</span>
+            delay(5_000)                                               <span class="c">// rest 5s</span>
+        }
+    }
+
+    <span class="k">private fun</span> msUntil(h: Int, m: Int): Long {
+        <span class="k">val</span> now = LocalDateTime.now()
+        <span class="k">var</span> t = now.withHour(h).withMinute(m).withSecond(0).withNano(0)
+        <span class="k">if</span> (!t.isAfter(now)) t = t.plusDays(1)
+        <span class="k">return</span> Duration.between(now, t).toMillis()
+    }
+}</pre>
+      <div class="note"><code>endCall()</code> مكتوب عليها deprecated، بس لسه شغالة مع إذن <code>ANSWER_PHONE_CALLS</code>. جرّبها على موبايلك. لو مااشتغلتش عندك، الحل البديل إن التطبيق يبقى تطبيق الاتصال الأساسي (default dialer) بـ <code>InCallService</code>، ودي شغلانة أكبر.</div>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٢</span><span>إزاي يشتغل لوحده وقت الفجر وأنا نايم؟</span></div>
+    <div class="a">
+      <p>أبسط وأضمن طريقة لأول نسخة:</p>
+      <ul>
+        <li>سيب الموبايل على الشاحن طول الليل.</li>
+        <li>التطبيق مفتوح، وشاشته منورة (الكود اللي فوق بيعمل كده بـ <code>FLAG_KEEP_SCREEN_ON</code>).</li>
+        <li>لما الساعة توصل لميعاد الفجر، التطبيق يبدأ الرنّات لوحده.</li>
+      </ul>
+      <p><b>ليه كده؟</b> لأن أندرويد مابيوقّفش تطبيق مفتوح قدامك والشاشة منورة. فمفيش مشاكل بطارية ولا خلفية.</p>
+      <p>والأحسن تخصص موبايل قديم للموضوع ده.</p>
+      <div class="note">بعدين، لو عايز يشتغل والشاشة مقفولة: <code>AlarmManager.setAlarmClock()</code> يصحّي التطبيق وقت الفجر، و<code>Foreground Service</code> تعمل الرنّات. دي محتاجة شغل أكتر، فخليها للنسخة التانية.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٣</span><span>أنا شغال Flutter أو React Native. ينفع؟</span></div>
+    <div class="a">
+      <p><span class="yes">ينفع.</span> بس الجزء ده بالذات (الاتصال والقفل) اكتبه Kotlin صغير جوه المشروع:</p>
+      <ul>
+        <li><b>Flutter:</b> عن طريق <code>MethodChannel</code>.</li>
+        <li><b>React Native:</b> عن طريق Native Module. ومش هينفع على Expo Go، لازم development build.</li>
+      </ul>
+      <p>السبب: مفيش مكتبة مشهورة ومضمونة بتقفل المكالمة لوحدها.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٤</span><span>ينفع أنزّله على جوجل بلاي؟</span></div>
+    <div class="a">
+      <p><b>لو ليك إنت بس:</b> مش محتاج جوجل بلاي. اعمل ملف APK ونزّله على موبايلك على طول.</p>
+      <p><b>لو عايز تنشره للناس:</b> جوجل بلاي ممكن يسألك ليه محتاج إذن الاتصال. اكتب بوضوح في الوصف وسياسة الخصوصية التطبيق بيعمل إيه، وإن اللي بيرن عليهم موافقين.</p>
+    </div>
+  </div>
+
+  <!-- ===================== القسم الرابع ===================== -->
+  <h2 class="sec">رابعاً: بدائل تانية</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٥</span><span>فيه طريقة من غير موبايل خالص؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه،</span> من الإنترنت بخدمة زي <b>Twilio</b> (أو Vonage أو Plivo).</p>
+      <p>سيرفر صغير بيتصل بالأرقام واحد ورا التاني وقت الفجر، ويقفل بعد ثواني (بإعداد اسمه <code>timeout</code>).</p>
+      <ul>
+        <li><b>الميزة:</b> مش محتاج موبايل يفضل صاحي ومفتوح.</li>
+        <li><b>العيب:</b> بتدفع على كل مكالمة، والرقم اللي هيظهر عندهم ممكن يبقى رقم أجنبي.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٦</span><span>فيه فكرة أسهل وأرخص؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه.</span> بدل ما تتصل بيهم، كل واحد ينزّل تطبيق صغير بيرن عنده هو وقت الفجر، زي المنبّه.</p>
+      <p>مجاني، مش محتاج خط ولا رصيد، وبيرن حتى لو الموبايل صامت.</p>
+      <p>الطريقة دي متشرحة بالتفصيل في دليل "منبّه الفجر"، على نفس الموقع.</p>
+    </div>
+  </div>
+
+  <div class="check">
+    <h3>قبل ما تعتمد عليه، جرّب ليلة واحدة:</h3>
+    <div><span class="box"></span>موبايل حقيقي (مش emulator) فيه خط ورصيد.</div>
+    <div><span class="box"></span>خط ثابت مختار للمكالمات (لو فيه خطين).</div>
+    <div><span class="box"></span>الإذنين (Phone) متوافق عليهم.</div>
+    <div><span class="box"></span>جرّبته على رقمين بتوعك، ورنّوا فعلاً وجالهم "مكالمة فائتة".</div>
+    <div><span class="box"></span>الموبايل على الشاحن والتطبيق مفتوح.</div>
+    <div><span class="box"></span>الناس اللي هترن عليهم عارفين وموافقين.</div>
+    <p class="footer">بالتوفيق، وربنا يجعله في ميزان حسناتك 🤲</p>
+  </div>
+
+</div>
+</body>
+</html>

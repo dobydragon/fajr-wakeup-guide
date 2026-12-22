@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منبّه الفجر — سؤال وجواب</title>
+<style>
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Cairo"; src: url("../fonts/Cairo-Black.ttf"); font-weight: 900; }
+
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+
+  :root {
+    --ink: #1b2433;
+    --muted: #5b6678;
+    --navy: #13294b;
+    --dawn: #e8933a;
+    --dawn-soft: #fdf1e3;
+    --sky-soft: #eef4fb;
+    --line: #dfe5ee;
+    --good: #1f7a55;
+    --bad: #b3412f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; font-family: "Cairo", sans-serif;
+    font-size: 10.6pt; line-height: 1.7; color: var(--ink); background: #fff;
+  }
+  .page { max-width: 180mm; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(160deg, #0f2140 0%, #1c4a6b 55%, #e09a4a 100%);
+    color: #fff; border-radius: 14px; padding: 22px 26px 20px;
+    position: relative; overflow: hidden;
+  }
+  .hero .sun {
+    position: absolute; left: 30px; bottom: -26px;
+    width: 70px; height: 70px; border-radius: 50%;
+    background: radial-gradient(circle, #ffe2a8 0%, #f6b35c 70%);
+    box-shadow: 0 0 30px 10px rgba(255, 200, 120, .45);
+  }
+  .hero h1 { margin: 0; font-size: 26pt; font-weight: 900; line-height: 1.35; }
+  .hero p { margin: 4px 0 0; font-size: 11.5pt; opacity: .92; }
+
+  .hello { margin: 16px 2px 6px; font-size: 11pt; }
+
+  .summary {
+    background: var(--dawn-soft); border: 1px solid #f3d3ad; border-radius: 12px;
+    padding: 12px 18px 10px; margin: 10px 0 6px; break-inside: avoid;
+  }
+  .summary h2 { margin: 0 0 4px; font-size: 13pt; font-weight: 800; color: #8a4a12; }
+  .summary ul { margin: 0; padding: 0 18px 0 0; }
+  .summary li { margin: 1px 0; }
+  .flow {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin: 10px 0 6px; flex-wrap: wrap;
+  }
+  .flow span {
+    background: #fff; border: 1px solid #f0c48f; border-radius: 999px;
+    padding: 2px 12px; font-weight: 700; font-size: 10pt; color: #7a3f0c;
+  }
+  .flow i { font-style: normal; color: #c9773a; font-weight: 900; }
+
+  h2.sec {
+    font-size: 14pt; font-weight: 900; color: var(--navy);
+    margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 2px solid var(--line); break-after: avoid;
+  }
+
+  .qa {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 16px 8px; margin: 0 0 8px; break-inside: avoid; background: #fff;
+  }
+  .qa.long { break-inside: auto; }
+  .q {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-weight: 800; font-size: 11.6pt; color: var(--navy); margin-bottom: 2px;
+    break-after: avoid;
+  }
+  .q .tag {
+    flex: none; background: var(--navy); color: #fff; border-radius: 8px;
+    padding: 0 9px; font-size: 10pt; font-weight: 800; line-height: 1.9; margin-top: 2px;
+  }
+  .a p { margin: 3px 0; }
+  .a ul { margin: 3px 0; padding: 0 20px 0 0; }
+  .a li { margin: 1px 0; }
+  .yes { color: var(--good); font-weight: 800; }
+  .no  { color: var(--bad);  font-weight: 800; }
+  .note { background: var(--sky-soft); border-radius: 8px; padding: 5px 12px; margin: 6px 0 2px; font-size: 10pt; }
+  .warn { background: #fdecea; border-radius: 8px; color: #7d2a1e; padding: 5px 12px; margin: 6px 0 2px; font-size: 10pt; }
+
+  code {
+    direction: ltr; unicode-bidi: isolate; font-family: Menlo, Consolas, monospace;
+    font-size: 8.8pt; background: #f1f3f7; border-radius: 4px; padding: 0 4px;
+  }
+  pre {
+    direction: ltr; text-align: left; background: #0f1b2d; color: #e3e9f2;
+    border-radius: 10px; padding: 10px 14px; font-family: Menlo, Consolas, monospace;
+    font-size: 8.1pt; line-height: 1.55; margin: 6px 0 4px; white-space: pre; overflow: hidden;
+    break-inside: avoid;
+  }
+  pre.long { break-inside: auto; }
+  pre .c { color: #8fa3bf; }
+  pre .k { color: #f2a65a; }
+  pre .s { color: #9fd39a; }
+  .codehead { font-size: 9.5pt; color: var(--muted); margin: 8px 0 0; font-weight: 700; direction: ltr; text-align: right; }
+
+  .steps div { margin: 2px 0; }
+  .n { font-weight: 900; color: var(--dawn); }
+
+  table.t { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin: 6px 0 4px; }
+  table.t th { background: var(--navy); color: #fff; padding: 3px 10px; font-weight: 800; text-align: right; }
+  table.t th:first-child { border-radius: 0 8px 0 0; }
+  table.t th:last-child { border-radius: 8px 0 0 0; }
+  table.t td { padding: 4px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t td:first-child { font-weight: 800; color: var(--navy); white-space: nowrap; }
+  table.t td.good { color: var(--good); font-weight: 700; }
+
+  .parts { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 6px 0; }
+  .part { display: flex; gap: 10px; align-items: baseline; border-right: 3px solid var(--dawn); padding: 2px 10px; background: #fffaf3; border-radius: 6px; }
+  .part b { color: var(--navy); }
+  .part code { margin-right: auto; }
+
+  .check { border: 2px solid var(--good); border-radius: 12px; padding: 10px 18px; margin-top: 8px; break-inside: avoid; }
+  .check h3 { margin: 0 0 4px; color: var(--good); font-size: 12.5pt; font-weight: 900; }
+  .check div { margin: 3px 0; }
+  .box { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--good); border-radius: 3px; margin-left: 8px; vertical-align: -2px; }
+  .footer { text-align: center; color: var(--muted); font-size: 9.5pt; margin: 8px 0 0; }
+
+  /* ---- website only (hidden in the PDF) ---- */
+  .updated { margin: 8px 0 0; font-size: 9.5pt; opacity: .85; }
+  .webnav { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin: 0 0 12px; font-size: 10.5pt; }
+  .webnav a { color: var(--navy); font-weight: 700; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; background: #fff; }
+  .webnav a.dl { background: var(--navy); color: #fff; border-color: var(--navy); }
+  @media print { .webnav { display: none; } }
+  @media screen {
+    body { background: #f4f6fa; padding: 16px 12px 40px; }
+    .page { background: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    pre { overflow-x: auto; }
+  }
+  @media screen and (max-width: 640px) {
+    body { font-size: 15px; padding: 8px 6px 30px; }
+    .page { padding: 12px; }
+    .hero h1 { font-size: 26px; }
+    table.t td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="webnav"><a href="../">→ الرجوع للموقع</a><a class="dl" href="../pdf/fajr-alarm-guide.pdf" download>⬇ حمّل PDF</a></nav>
+
+  <div class="hero">
+    <div class="sun"></div>
+    <h1>منبّه الفجر</h1>
+    <p>كل موبايل يرن لوحده وقت الفجر — الشرح بالتفصيل، سؤال وجواب</p>
+    <p class="updated">آخر تحديث: ٢٢ ديسمبر ٢٠٢٦</p>
+  </div>
+
+  <p class="hello">
+    أهلاً 👋<br>
+    الدليل ده تكملة لدليل "رنّات الفجر" (س١٦ هناك: "فيه فكرة أسهل وأرخص؟").<br>
+    المرة دي مفيش مكالمات خالص: موبايل كل واحد هو اللي بيرن لوحده، زي المنبّه.
+  </p>
+
+  <div class="summary">
+    <h2>الخلاصة في سطور</h2>
+    <ul><li>كل واحد ينزّل التطبيق مرة واحدة، وبعد كده كل حاجة أوتوماتيك:</li></ul>
+    <div class="flow">
+      <span>يختار مدينته</span><i>←</i>
+      <span>يحسب الفجر</span><i>←</i>
+      <span>يرن</span><i>←</i>
+      <span>يدوس "صحيت"</span><i>←</i>
+      <span>يتجدول لبكرة</span>
+    </div>
+    <ul>
+      <li><span class="yes">مجاني:</span> من غير خط ولا رصيد ولا نت.</li>
+      <li>بيرن والموبايل <b>صامت</b>، والشاشة <b>مقفولة</b>.</li>
+      <li>مش محتاج كونتاكتس ولا مكالمات ولا لوكيشن.</li>
+      <li>ده نفس اللي تطبيقات المنبّه والأذان بتعمله بالظبط.</li>
+    </ul>
+  </div>
+
+  <!-- ===================== أولاً ===================== -->
+  <h2 class="sec">أولاً: الفكرة</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١</span><span>إيه الفرق بينها وبين طريقة الرنّات؟</span></div>
+    <div class="a">
+      <table class="t">
+        <tr><th></th><th>الرنّات (الدليل التاني)</th><th>المنبّه (الدليل ده)</th></tr>
+        <tr><td>مين بيرن؟</td><td>موبايلك بيتصل بيهم</td><td class="good">موبايل كل واحد لوحده</td></tr>
+        <tr><td>التكلفة</td><td>رصيد على المكالمات</td><td class="good">مجاني</td></tr>
+        <tr><td>التوقيت</td><td>واحد ورا التاني</td><td class="good">الكل في نفس الدقيقة</td></tr>
+        <tr><td>بيرن والموبايل صامت؟</td><td>لأ (رنّة عادية)</td><td class="good">أيوه</td></tr>
+        <tr><td>الآيفون</td><td>مينفعش</td><td class="good">ينفع (iOS 26 وطالع)</td></tr>
+        <tr><td>محتاج إيه؟</td><td>موبايلك صاحي طول الليل</td><td>كل واحد ينزّل التطبيق</td></tr>
+      </table>
+      <p>العيب الوحيد: لازم كل واحد ينزّل التطبيق عنده.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢</span><span>هيرن بجد حتى لو الموبايل صامت؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه.</span> أندرويد فيه أكتر من "صوت": صوت الرنّة، وصوت الإشعارات، وصوت المنبّه.</p>
+      <p>الصامت بيقفل الرنّة والإشعارات، لكن <b>مش بيقفل المنبّه</b>.</p>
+      <p>وإحنا هنخلّي صوت التطبيق يمشي على صوت المنبّه (<code>USAGE_ALARM</code>).</p>
+      <div class="note">هيسكت بس في حالتين: لو اليوزر موطّي صوت المنبّه للآخر، أو قافل المنبّهات من "عدم الإزعاج" (Do Not Disturb).</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٣</span><span>هيرن والشاشة مقفولة والموبايل نايم؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه.</span> هنستخدم <code>setAlarmClock()</code>، وده نفس النوع اللي منبّه الموبايل الأصلي بيستخدمه.</p>
+      <p>أندرويد بيصحّي الموبايل عشانه، حتى لو في وضع توفير البطارية (Doze).</p>
+      <p>وكمان بتظهر أيقونة منبّه صغيرة فوق جنب الساعة، فاليوزر يطمن إن المنبّه متحط.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٤</span><span>الناس هتنزّل التطبيق إزاي؟</span></div>
+    <div class="a">
+      <ul>
+        <li><b>جوجل بلاي:</b> الأسهل للناس (شوف س٢١).</li>
+        <li><b>ملف APK:</b> تبعته في جروب واتساب. الناس هتحتاج توافق على "تثبيت تطبيقات من مصادر غير معروفة".</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== ثانياً ===================== -->
+  <h2 class="sec">ثانياً: ميعاد الفجر</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٥</span><span>التطبيق هيعرف ميعاد الفجر منين؟</span></div>
+    <div class="a">
+      <p>بيحسبه بنفسه بمعادلات فلكية، من مكان اليوزر والتاريخ.</p>
+      <p>فيه مكتبة جاهزة اسمها <b>Adhan</b>، وفيها طريقة "الهيئة المصرية العامة للمساحة" (<code>CalculationMethod.EGYPTIAN</code>).</p>
+      <p>مش محتاج نت خالص، وبيحسب أي يوم في السنة.</p>
+      <div class="note">قارن الميعاد اللي بيطلع بأي تطبيق أذان مشهور أو نتيجة الأوقاف. لو فيه فرق دقيقة أو اتنين، المكتبة فيها إعداد تظبطه بيه (adjustments).</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٦</span><span>محتاج إذن اللوكيشن (GPS)؟</span></div>
+    <div class="a">
+      <p><span class="no">مش لازم.</span> أسهل طريقة: قايمة بالمحافظات (القاهرة، الإسكندرية، أسيوط...).</p>
+      <p>كل محافظة ليها إحداثيات (lat و lng) مكتوبة في الكود. اليوزر يختار مرة واحدة، من غير أي إذن.</p>
+      <p>لو عايز دقة أكتر: اطلب إذن اللوكيشن التقريبي (<code>ACCESS_COARSE_LOCATION</code>) مرة واحدة، واحفظ المكان.</p>
+      <div class="note">ليه المدينة مهمة؟ لأن الفجر بيختلف من محافظة للتانية بدقايق.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٧</span><span>لو حد عايز يصحى قبل الأذان أو بعده بشوية؟</span></div>
+    <div class="a">
+      <p>اعمل اختيار "قبل/بعد الأذان بكام دقيقة"، واحفظه.</p>
+      <p>الكود في س١١ فيه السطر ده جاهز (<code>offsetMin</code>): رقم موجب = بعد الأذان، رقم سالب = قبله.</p>
+    </div>
+  </div>
+
+  <!-- ===================== ثالثاً ===================== -->
+  <h2 class="sec">ثالثاً: نبنيه خطوة بخطوة (Kotlin)</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٨</span><span>التطبيق متقسّم لكام حتة؟</span></div>
+    <div class="a">
+      <p>٥ حتت بس:</p>
+      <div class="parts">
+        <div class="part"><span class="n">(١)</span><span><b>الشاشة الرئيسية:</b> يختار مدينته ويوافق على الأذونات.</span><code>MainActivity</code></div>
+        <div class="part"><span class="n">(٢)</span><span><b>الجدول:</b> يحسب الفجر الجاي ويحط المنبّه.</span><code>FajrScheduler</code></div>
+        <div class="part"><span class="n">(٣)</span><span><b>المستقبِل:</b> يصحى وقت المنبّه، يشغّل الصوت، ويجدول بكرة.</span><code>AlarmReceiver</code></div>
+        <div class="part"><span class="n">(٤)</span><span><b>شاشة "قوم صلّي":</b> تفتح فوق قفل الشاشة، وفيها زرار "صحيت".</span><code>AlarmActivity</code></div>
+        <div class="part"><span class="n">(٥)</span><span><b>بعد الـ restart:</b> يرجّع المنبّه تاني.</span><code>BootReceiver</code></div>
+      </div>
+      <p>ليه (٥) مهمة؟ لأن أندرويد بيمسح كل المنبّهات لما الموبايل يقفل ويفتح.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٩</span><span>محتاج أذونات (permissions) إيه، وليه؟</span></div>
+    <div class="a">
+      <table class="t">
+        <tr><th>الإذن</th><th>ليه؟</th><th>اليوزر بيوافق؟</th></tr>
+        <tr><td><code>USE_EXACT_ALARM</code></td><td>يحط المنبّه في الدقيقة بالظبط (Android 13+)</td><td>لأ، بياخده لوحده</td></tr>
+        <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>نفس اللي فوق، للموبايلات الأقدم (Android 12)</td><td>لأ، غالباً بيبقى متاح لوحده</td></tr>
+        <tr><td><code>USE_FULL_SCREEN_INTENT</code></td><td>شاشة "قوم صلّي" تفتح فوق القفل</td><td>من Android 14 بيتدّي لوحده لتطبيقات المنبّه بس</td></tr>
+        <tr><td><code>POST_NOTIFICATIONS</code></td><td>يطلّع الإشعار اللي بيرن</td><td><b>أيوه</b>، من Android 13</td></tr>
+        <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>يرجّع المنبّه بعد الـ restart</td><td>لأ</td></tr>
+      </table>
+      <p>مفيش ولا واحد فيهم خطير. ومفيش كونتاكتس ولا مكالمات ولا لوكيشن.</p>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٠</span><span>أكتب إيه في build.gradle والـ Manifest؟</span></div>
+    <div class="a">
+<pre><span class="c">// app/build.gradle.kts</span>
+android {
+    defaultConfig { minSdk = 27 }                       <span class="c">// Android 8.1+</span>
+}
+dependencies {
+    implementation(<span class="s">&quot;com.batoulapps.adhan:adhan:1.2.1&quot;</span>)  <span class="c">// Fajr calculation</span>
+}</pre>
+<pre class="long"><span class="c">&lt;!-- AndroidManifest.xml --&gt;</span>
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">&quot;android.permission.USE_EXACT_ALARM&quot;</span> /&gt;
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;</span>
+    android:maxSdkVersion=<span class="s">&quot;32&quot;</span> /&gt;
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">&quot;android.permission.USE_FULL_SCREEN_INTENT&quot;</span> /&gt;
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">&quot;android.permission.POST_NOTIFICATIONS&quot;</span> /&gt;
+&lt;<span class="k">uses-permission</span> android:name=<span class="s">&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;</span> /&gt;
+
+&lt;<span class="k">application</span> ...&gt;
+    &lt;<span class="k">activity</span> android:name=<span class="s">&quot;.AlarmActivity&quot;</span>
+        android:exported=<span class="s">&quot;false&quot;</span>
+        android:excludeFromRecents=<span class="s">&quot;true&quot;</span> /&gt;
+
+    &lt;<span class="k">receiver</span> android:name=<span class="s">&quot;.AlarmReceiver&quot;</span> android:exported=<span class="s">&quot;false&quot;</span> /&gt;
+
+    &lt;<span class="k">receiver</span> android:name=<span class="s">&quot;.BootReceiver&quot;</span> android:exported=<span class="s">&quot;true&quot;</span>&gt;
+        &lt;<span class="k">intent-filter</span>&gt;
+            &lt;<span class="k">action</span> android:name=<span class="s">&quot;android.intent.action.BOOT_COMPLETED&quot;</span> /&gt;
+            &lt;<span class="k">action</span> android:name=<span class="s">&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;</span> /&gt;
+            &lt;<span class="k">action</span> android:name=<span class="s">&quot;android.intent.action.TIME_SET&quot;</span> /&gt;
+            &lt;<span class="k">action</span> android:name=<span class="s">&quot;android.intent.action.TIMEZONE_CHANGED&quot;</span> /&gt;
+        &lt;/<span class="k">intent-filter</span>&gt;
+    &lt;/<span class="k">receiver</span>&gt;
+&lt;/<span class="k">application</span>&gt;</pre>
+      <div class="note">حط ملف الصوت في <code>res/raw/fajr.mp3</code>. الأحسن يبقى صوت قصير (زي "الصلاة خير من النوم")، لأنه هيتكرر لوحده لحد ما اليوزر يصحى.</div>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١١</span><span>إزاي أحسب الفجر وأحط المنبّه؟</span></div>
+    <div class="a">
+<pre class="long"><span class="c">// FajrScheduler.kt</span>
+<span class="k">object</span> FajrScheduler {
+
+    <span class="k">fun</span> scheduleNext(context: Context) {
+        <span class="k">val</span> am = context.getSystemService(AlarmManager::<span class="k">class</span>.java)
+        <span class="k">if</span> (Build.VERSION.SDK_INT &gt;= 31 &amp;&amp; !am.canScheduleExactAlarms()) <span class="k">return</span>
+
+        <span class="k">val</span> ring = PendingIntent.getBroadcast(
+            context, 0, Intent(context, AlarmReceiver::<span class="k">class</span>.java),
+            PendingIntent.FLAG_UPDATE_CURRENT <span class="k">or</span> PendingIntent.FLAG_IMMUTABLE)
+        <span class="k">val</span> open = PendingIntent.getActivity(
+            context, 1, Intent(context, MainActivity::<span class="k">class</span>.java),
+            PendingIntent.FLAG_IMMUTABLE)
+
+        <span class="c">// the strongest alarm type in Android (same as the clock app)</span>
+        am.setAlarmClock(AlarmManager.AlarmClockInfo(nextFajr(context), open), ring)
+    }
+
+    <span class="k">private</span> <span class="k">fun</span> nextFajr(context: Context): Long {
+        <span class="k">val</span> prefs = context.getSharedPreferences(<span class="s">&quot;fajr&quot;</span>, Context.MODE_PRIVATE)
+        <span class="k">val</span> coords = Coordinates(
+            prefs.getFloat(<span class="s">&quot;lat&quot;</span>, 30.0444f).toDouble(),      <span class="c">// default: Cairo</span>
+            prefs.getFloat(<span class="s">&quot;lng&quot;</span>, 31.2357f).toDouble())
+        <span class="k">val</span> offset = prefs.getInt(<span class="s">&quot;offsetMin&quot;</span>, 0) * 60_000L  <span class="c">// + after, - before</span>
+        <span class="k">val</span> params = CalculationMethod.EGYPTIAN.parameters
+
+        <span class="k">val</span> day = Calendar.getInstance()
+        <span class="k">val</span> now = System.currentTimeMillis()
+        repeat(3) {                                          <span class="c">// today, tomorrow, ...</span>
+            <span class="k">val</span> times = PrayerTimes(coords, DateComponents.from(day.time), params)
+            <span class="k">val</span> fajr = times.fajr.time + offset
+            <span class="k">if</span> (fajr &gt; now + 60_000) <span class="k">return</span> fajr
+            day.add(Calendar.DAY_OF_YEAR, 1)
+        }
+        error(<span class="s">&quot;no Fajr found&quot;</span>)
+    }
+}</pre>
+      <div class="steps">
+        <div><span class="n">(١)</span> بيقرا المدينة اللي اليوزر اختارها (أو القاهرة لو لسه ما اختارش).</div>
+        <div><span class="n">(٢)</span> بيحسب فجر النهارده. لو فات، بيحسب فجر بكرة.</div>
+        <div><span class="n">(٣)</span> بيحط منبّه واحد بس بـ <code>setAlarmClock()</code>. ولما يرن، بيحط اللي بعده.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٢</span><span>لما ييجي الميعاد، إيه اللي بيحصل؟</span></div>
+    <div class="a">
+<pre class="long"><span class="c">// AlarmReceiver.kt</span>
+<span class="k">const</span> <span class="k">val</span> CHANNEL_ID = <span class="s">&quot;fajr_alarm_v1&quot;</span>
+<span class="k">const</span> <span class="k">val</span> ALARM_ID = 1
+
+<span class="k">class</span> AlarmReceiver : BroadcastReceiver() {
+
+    <span class="k">override</span> <span class="k">fun</span> onReceive(context: Context, intent: Intent) {
+        showRinging(context)
+        FajrScheduler.scheduleNext(context)               <span class="c">// schedule tomorrow</span>
+    }
+
+    <span class="k">private</span> <span class="k">fun</span> showRinging(context: Context) {
+        <span class="k">val</span> nm = context.getSystemService(NotificationManager::<span class="k">class</span>.java)
+
+        <span class="k">val</span> sound = Uri.parse(<span class="s">&quot;android.resource://${context.packageName}/${R.raw.fajr}&quot;</span>)
+        <span class="k">val</span> alarmAudio = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)        <span class="c">// rings even on silent</span>
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        <span class="k">val</span> channel = NotificationChannel(
+            CHANNEL_ID, <span class="s">&quot;Fajr alarm&quot;</span>, NotificationManager.IMPORTANCE_HIGH)
+        channel.setSound(sound, alarmAudio)
+        nm.createNotificationChannel(channel)
+
+        <span class="k">val</span> screen = PendingIntent.getActivity(
+            context, 2, Intent(context, AlarmActivity::<span class="k">class</span>.java),
+            PendingIntent.FLAG_UPDATE_CURRENT <span class="k">or</span> PendingIntent.FLAG_IMMUTABLE)
+
+        <span class="k">val</span> n = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_alarm)
+            .setContentTitle(<span class="s">&quot;Fajr&quot;</span>)
+            .setContentText(<span class="s">&quot;Wake up for prayer&quot;</span>)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setFullScreenIntent(screen, <span class="k">true</span>)            <span class="c">// opens AlarmActivity</span>
+            .setContentIntent(screen)
+            .setOngoing(<span class="k">true</span>)
+            .setTimeoutAfter(10 * 60_000L)                <span class="c">// stops by itself after 10 min</span>
+            .build()
+        n.flags = n.flags <span class="k">or</span> Notification.FLAG_INSISTENT  <span class="c">// repeat sound until dismissed</span>
+        nm.notify(ALARM_ID, n)
+    }
+}</pre>
+      <div class="steps">
+        <div><span class="n">(١)</span> بيعمل "قناة" (channel) صوتها ماشي على صوت المنبّه، عشان يرن والموبايل صامت.</div>
+        <div><span class="n">(٢)</span> بيطلّع إشعار بيفتح شاشة "قوم صلّي" على الشاشة كلها (full-screen).</div>
+        <div><span class="n">(٣)</span> <code>FLAG_INSISTENT</code>: الصوت يفضل يتكرر لحد ما اليوزر يدوس.</div>
+        <div><span class="n">(٤)</span> <code>setTimeoutAfter</code>: يسكت لوحده بعد ١٠ دقايق لو محدش داس.</div>
+        <div><span class="n">(٥)</span> بيجدول فجر بكرة على طول.</div>
+      </div>
+      <div class="warn">أندرويد مش بيسمحلك تغيّر صوت الـ channel بعد ما تتعمل. لو غيّرت ملف الصوت، غيّر الاسم كمان (مثلاً <code>fajr_alarm_v2</code>).</div>
+      <div class="note">لو اليوزر صاحي وبيستخدم الموبايل ساعتها، هيظهر له إشعار كبير من فوق بدل الشاشة الكاملة. ده طبيعي.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٣</span><span>شاشة "قوم صلّي" بتتعمل إزاي؟</span></div>
+    <div class="a">
+<pre><span class="c">// AlarmActivity.kt</span>
+<span class="k">class</span> AlarmActivity : ComponentActivity() {
+
+    <span class="k">override</span> <span class="k">fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="k">super</span>.onCreate(savedInstanceState)
+        setShowWhenLocked(<span class="k">true</span>)                  <span class="c">// show over the lock screen</span>
+        setTurnScreenOn(<span class="k">true</span>)                    <span class="c">// wake the screen up</span>
+        setContentView(R.layout.activity_alarm)  <span class="c">// big text + &quot;I&#x27;m awake&quot; button</span>
+
+        findViewById&lt;Button&gt;(R.id.awake).setOnClickListener {
+            getSystemService(NotificationManager::<span class="k">class</span>.java)
+                .cancel(ALARM_ID)                <span class="c">// this stops the sound</span>
+            finish()
+        }
+    }
+}</pre>
+      <p>الـ layout بسيط: كلام كبير "قوم صلّي الفجر" + زرار "صحيت ✅".</p>
+      <p>لو عايز زرار "غفوة ٥ دقايق": خليه يحط <code>setAlarmClock()</code> تاني بعد ٥ دقايق، ويقفل الإشعار.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٤</span><span>وبعد ما الموبايل يعمل restart؟</span></div>
+    <div class="a">
+<pre><span class="c">// BootReceiver.kt</span>
+<span class="k">class</span> BootReceiver : BroadcastReceiver() {
+    <span class="k">override</span> <span class="k">fun</span> onReceive(context: Context, intent: Intent) {
+        FajrScheduler.scheduleNext(context)  <span class="c">// reboot, app update, time change</span>
+    }
+}</pre>
+      <p>بيشتغل في ٤ حالات (مكتوبين في الـ Manifest): بعد الـ restart، بعد تحديث التطبيق، لو الساعة اتغيرت، ولو المنطقة الزمنية اتغيرت.</p>
+    </div>
+  </div>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٥</span><span>وأول ما التطبيق يفتح؟</span></div>
+    <div class="a">
+<pre class="long"><span class="c">// MainActivity.kt</span>
+<span class="k">class</span> MainActivity : ComponentActivity() {
+
+    <span class="k">private</span> <span class="k">val</span> cities = mapOf(                      <span class="c">// name to (lat, lng)</span>
+        <span class="s">&quot;Cairo&quot;</span> to (30.0444 to 31.2357),
+        <span class="s">&quot;Alexandria&quot;</span> to (31.2001 to 29.9187),
+        <span class="s">&quot;Mansoura&quot;</span> to (31.0409 to 31.3785),
+        <span class="s">&quot;Assiut&quot;</span> to (27.1783 to 31.1859),
+        <span class="s">&quot;Aswan&quot;</span> to (24.0889 to 32.8998),
+    )
+
+    <span class="k">override</span> <span class="k">fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="k">super</span>.onCreate(savedInstanceState)
+        <span class="c">// ... your UI: show `cities`, and on tap call saveCity(lat, lng)</span>
+
+        <span class="k">if</span> (Build.VERSION.SDK_INT &gt;= 33)             <span class="c">// Android 13+</span>
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+
+        <span class="k">val</span> nm = getSystemService(NotificationManager::<span class="k">class</span>.java)
+        <span class="k">if</span> (Build.VERSION.SDK_INT &gt;= 34 &amp;&amp; !nm.canUseFullScreenIntent())
+            startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                Uri.parse(<span class="s">&quot;package:$packageName&quot;</span>)))  <span class="c">// explain to the user first</span>
+
+        FajrScheduler.scheduleNext(<span class="k">this</span>)             <span class="c">// every time the app opens</span>
+    }
+
+    <span class="k">private</span> <span class="k">fun</span> saveCity(lat: Double, lng: Double) {
+        getSharedPreferences(<span class="s">&quot;fajr&quot;</span>, MODE_PRIVATE).edit()
+            .putFloat(<span class="s">&quot;lat&quot;</span>, lat.toFloat())
+            .putFloat(<span class="s">&quot;lng&quot;</span>, lng.toFloat())
+            .apply()
+        FajrScheduler.scheduleNext(<span class="k">this</span>)
+    }
+}</pre>
+      <div class="steps">
+        <div><span class="n">(١)</span> بيطلب إذن الإشعارات (من غيره مفيش صوت خالص).</div>
+        <div><span class="n">(٢)</span> بيتأكد إن الشاشة الكاملة مسموحة، ولو لأ بيفتح للّيوزر الإعداد بتاعها.</div>
+        <div><span class="n">(٣)</span> بيجدول المنبّه كل ما التطبيق يفتح، عشان لو حاجة مسحته يرجع.</div>
+      </div>
+      <div class="note">قبل ما تفتح لليوزر أي إعداد، اعرض له رسالة صغيرة تشرح ليه. الناس بتوافق أكتر لما تفهم.</div>
+    </div>
+  </div>
+
+  <!-- ===================== رابعاً ===================== -->
+  <h2 class="sec">رابعاً: الموبايلات المزعجة، والتجربة</h2>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٦</span><span>شاومي وأوبو وريلمي وهواوي بيقفلوا التطبيقات. أعمل إيه؟</span></div>
+    <div class="a">
+      <p><code>setAlarmClock()</code> بيشتغل كويس على أغلبهم. بس بعضهم بيقفل التطبيقات بقوة.</p>
+      <p>اعمل شاشة صغيرة اسمها "ظبّط موبايلك" فيها ٣ خطوات:</p>
+      <div class="steps">
+        <div><span class="n">(١)</span> فعّل <b>Autostart</b> للتطبيق.</div>
+        <div><span class="n">(٢)</span> شيله من توفير البطارية: افتح <code>Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS</code>.</div>
+        <div><span class="n">(٣)</span> اقفله بقفل في شاشة التطبيقات المفتوحة (Recent apps)، لو الموبايل فيه الميزة دي.</div>
+      </div>
+      <p>شرح كل ماركة بالصور موجود على موقع <b>dontkillmyapp.com</b>.</p>
+      <div class="warn">لو اليوزر عمل "Force stop" للتطبيق، أندرويد بيمسح المنبّه لحد ما يفتح التطبيق تاني.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٧</span><span>أجرّبه إزاي من غير ما أستنى الفجر؟</span></div>
+    <div class="a">
+      <ul>
+        <li>مؤقتاً خلّي <code>nextFajr()</code> ترجّع "دلوقتي + دقيقتين".</li>
+        <li>اقفل الشاشة، وخلّي الموبايل صامت، واستنى.</li>
+        <li>ولو عايز تتأكد أكتر، الأوامر دي على الكمبيوتر:</li>
+      </ul>
+<pre>adb shell dumpsys alarm | grep -A 3 com.your.app  <span class="c"># is the alarm scheduled?</span>
+adb shell dumpsys battery unplug                  <span class="c"># pretend unplugged</span>
+adb shell dumpsys deviceidle force-idle           <span class="c"># force Doze (deep sleep)</span>
+adb shell dumpsys deviceidle unforce              <span class="c"># back to normal</span>
+adb shell dumpsys battery reset
+adb reboot                                        <span class="c"># test BootReceiver</span></pre>
+    </div>
+  </div>
+
+  <!-- ===================== خامساً ===================== -->
+  <h2 class="sec">خامساً: لو شغال Flutter أو React Native، والآيفون، وجوجل بلاي</h2>
+
+  <div class="qa long">
+    <div class="q"><span class="tag">س١٨</span><span>أنا شغال Flutter. أعمل إيه؟</span></div>
+    <div class="a">
+      <ul>
+        <li><b>ميعاد الفجر:</b> باكدج <code>adhan</code>، بـ <code>CalculationMethod.egyptian</code>.</li>
+        <li><b>المنبّه:</b> باكدج <code>flutter_local_notifications</code>، بـ <code>zonedSchedule</code> و <code>AndroidScheduleMode.alarmClock</code>.</li>
+        <li>جدول ٣٠ يوم قدام (كل يوم بـ id مختلف)، وجدّد كل ما التطبيق يفتح.</li>
+        <li>إعدادات الإشعار اللي بيرن (نفس فكرة كود الـ Kotlin بالظبط):</li>
+        <li>اعمل اللي في الـ README: الـ receivers في الـ Manifest، و <code>showWhenLocked</code> و <code>turnScreenOn</code> للـ Activity.</li>
+      </ul>
+<pre><span class="c">// Flutter: the Android settings of the ringing notification</span>
+<span class="k">const</span> details = AndroidNotificationDetails(
+  <span class="s">&#x27;fajr_alarm_v1&#x27;</span>, <span class="s">&#x27;Fajr alarm&#x27;</span>,
+  importance: Importance.max,
+  priority: Priority.max,
+  category: AndroidNotificationCategory.alarm,
+  fullScreenIntent: <span class="k">true</span>,                            <span class="c">// opens the alarm screen</span>
+  audioAttributesUsage: AudioAttributesUsage.alarm,  <span class="c">// rings on silent</span>
+  sound: RawResourceAndroidNotificationSound(<span class="s">&#x27;fajr&#x27;</span>),
+  additionalFlags: Int32List.fromList([4]),          <span class="c">// 4 = FLAG_INSISTENT</span>
+  timeoutAfter: 10 * 60 * 1000,                      <span class="c">// stop after 10 min</span>
+);
+<span class="c">// then: zonedSchedule(..., androidScheduleMode: AndroidScheduleMode.alarmClock)</span></pre>
+      <div class="note">أسماء الإعدادات ممكن تختلف شوية من إصدار للتاني. راجعها في الـ README بتاع الإصدار اللي عندك.</div>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س١٩</span><span>أنا شغال React Native. أعمل إيه؟</span></div>
+    <div class="a">
+      <ul>
+        <li><b>الأضمن:</b> حط كود الـ Kotlin اللي فوق نفسه كـ <b>Native Module</b>. والـ JS يناديه بس عشان يحفظ المدينة ويجدول.</li>
+        <li><b>Expo:</b> لازم development build. Expo Go مش هينفع.</li>
+        <li><b>notifee</b> ينفع للجدولة (<code>AlarmType.SET_ALARM_CLOCK</code> و <code>fullScreenAction</code>)، بس جرّب الأول إن الصوت بيطلع والموبايل صامت.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢٠</span><span>والآيفون؟</span></div>
+    <div class="a">
+      <ul>
+        <li><b>iOS 26 وطالع:</b> أبل عملت <b>AlarmKit</b>. ده منبّه حقيقي بيرن حتى والموبايل صامت. محتاج Swift (native).</li>
+        <li><b>أقدم من كده:</b> إشعار عادي بس. الصوت ٣٠ ثانية بالكتير، ومش بيرن والموبايل صامت، وأقصى حاجة ٦٤ إشعار متجدول.</li>
+      </ul>
+      <p>نصيحتي: ابدأ بأندرويد، والآيفون بعدين.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢١</span><span>هينزل على جوجل بلاي عادي؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه،</span> ده تطبيق منبّه، وجوجل بيسمح بيه. بس في Play Console:</p>
+      <ul>
+        <li>لما يسألك عن الـ full-screen intent أو الـ exact alarm، اختار إن التطبيق <b>منبّه (alarm clock)</b>.</li>
+        <li>اكتب سياسة خصوصية (Privacy Policy)، جوجل بيطلبها من كل التطبيقات.</li>
+        <li>في Data safety: قول بصراحة إيه اللي بتجمعه (لو مش بتجمع حاجة، قول كده).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== سادساً ===================== -->
+  <h2 class="sec">سادساً: أفكار زيادة (للنسخة التانية)</h2>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢٢</span><span>ينفع الصحاب يعرفوا مين صحي؟</span></div>
+    <div class="a">
+      <p><span class="yes">أيوه،</span> ودي ممكن تبقى أحلى ميزة في التطبيق:</p>
+      <ul>
+        <li>زرار "صحيت ✅" يسجّل في <b>Firebase Firestore</b>.</li>
+        <li>شاشة "الجروب" تبيّن مين صحي ومين لسه.</li>
+        <li>لو حد ما داسش بعد ١٠ دقايق: <b>Cloud Function</b> تبعت إشعار لصحابه "كلّموا فلان".</li>
+      </ul>
+      <p>ده محتاج نت وتسجيل دخول، فخليه بعد ما المنبّه نفسه يشتغل كويس.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="tag">س٢٣</span><span>أفكار صغيرة تانية؟</span></div>
+    <div class="a">
+      <ul>
+        <li>اليوزر يختار الصوت (أذان، "الصلاة خير من النوم"، صوت هادي).</li>
+        <li>زرار غفوة ٥ دقايق، مرة واحدة بس.</li>
+        <li>عدّاد "صحيت كام يوم ورا بعض" يشجّع الناس.</li>
+        <li>دعاء الاستيقاظ يظهر بعد ما يدوس "صحيت".</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="check">
+    <h3>قبل ما تقول خلصت، اتأكد إنه:</h3>
+    <div><span class="box"></span>رن في ميعاده والشاشة مقفولة.</div>
+    <div><span class="box"></span>رن والموبايل صامت.</div>
+    <div><span class="box"></span>رن بعد ما الموبايل عمل restart.</div>
+    <div><span class="box"></span>رن بعد ما غيّرت الساعة بإيدك.</div>
+    <div><span class="box"></span>رن في وضع Doze (الأوامر اللي في س١٧).</div>
+    <div><span class="box"></span>رن على موبايل شاومي أو أوبو بعد ما فعّلت Autostart.</div>
+    <div><span class="box"></span>زرار "صحيت" بيسكّت الصوت، والصوت بيسكت لوحده بعد ١٠ دقايق.</div>
+    <div><span class="box"></span>منبّه بكرة اتحط لوحده (اتأكد بـ <code>dumpsys alarm</code>).</div>
+    <p class="footer">بالتوفيق، وربنا يجعله في ميزان حسناتك 🤲</p>
+  </div>
+
+</div>
+</body>
+</html>

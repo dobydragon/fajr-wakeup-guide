@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحّي الناس لصلاة الفجر — دليلين مجانيين</title>
+<meta name="description" content="دليلين مجانيين بالعربي البسيط لأي مبرمج عايز يعمل تطبيق يصحّي الناس لصلاة الفجر: منبّه الفجر ورنّات الفجر. سؤال وجواب وكود جاهز.">
+<style>
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-Regular.ttf"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-Bold.ttf"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-Black.ttf"); font-weight: 900; font-display: swap; }
+
+  :root {
+    --ink: #1b2433; --muted: #5b6678; --navy: #13294b; --dawn: #e8933a;
+    --dawn-soft: #fdf1e3; --line: #dfe5ee; --good: #1f7a55; --bg: #f4f6fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Cairo", system-ui, sans-serif; color: var(--ink);
+    background: var(--bg); line-height: 1.75; font-size: 17px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px 48px; }
+
+  .hero {
+    background: linear-gradient(160deg, #0f2140 0%, #1c4a6b 55%, #e09a4a 100%);
+    color: #fff; border-radius: 22px; padding: 34px 30px 30px; position: relative; overflow: hidden;
+  }
+  .hero .sun {
+    position: absolute; left: 40px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle, #ffe2a8 0%, #f6b35c 70%);
+    box-shadow: 0 0 50px 18px rgba(255, 200, 120, .45);
+  }
+  .kicker {
+    display: inline-block; margin: 0 0 6px; padding: 2px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.14); font-weight: 700; font-size: 15px;
+  }
+  .hero h1 { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.3; }
+  .hero p.lead { margin: 8px 0 0; font-size: 19px; max-width: 34em; opacity: .95; position: relative; }
+  .hero .updated { margin: 14px 0 0; font-size: 14px; opacity: .85; position: relative; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px;
+    position: relative; display: flex; flex-direction: column;
+  }
+  .card.best { border: 2px solid var(--dawn); }
+  .badge {
+    position: absolute; top: -13px; left: 18px; background: var(--dawn); color: #fff;
+    font-weight: 800; font-size: 14px; padding: 1px 14px; border-radius: 999px;
+  }
+  .card h2 { margin: 0; font-size: 26px; font-weight: 900; color: var(--navy); }
+  .card p { margin: 6px 0 10px; color: #2c3647; }
+  .meta { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta li { background: #f1f3f7; border-radius: 999px; padding: 1px 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .meta li.warn { background: #fdecea; color: #7d2a1e; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 16px;
+    padding: 8px 18px; border-radius: 12px; border: 1.5px solid var(--navy); color: var(--navy); background: #fff;
+  }
+  .btn.primary { background: var(--navy); color: #fff; }
+  .btn:hover { filter: brightness(1.1); }
+
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin: 16px 0; }
+  .box h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--navy); }
+  .box ul { margin: 0; padding: 0 20px 0 0; }
+  .box p { margin: 4px 0; }
+  .box.sadaqa { background: var(--dawn-soft); border-color: #f3d3ad; }
+  .update { border-right: 3px solid var(--dawn); padding: 2px 12px; margin: 6px 0; background: #fffaf3; border-radius: 6px; }
+  .update b { color: var(--navy); }
+  .dua { font-weight: 800; color: #8a4a12; }
+
+  footer { text-align: center; color: var(--muted); font-size: 15px; margin-top: 26px; }
+  footer a { color: var(--navy); font-weight: 700; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .cards { grid-template-columns: 1fr; gap: 22px; }
+    .hero { padding: 26px 20px 24px; }
+    .hero h1 { font-size: 30px; }
+    .hero .sun { width: 80px; height: 80px; left: 20px; bottom: -34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="sun"></div>
+    <p class="kicker">صدقة جارية لوجه الله 🤲</p>
+    <h1>صحّي الناس لصلاة الفجر</h1>
+    <p class="lead">دليلين مجانيين بالعربي البسيط، لأي مبرمج عايز يعمل تطبيق يصحّي الناس الفجر. سؤال وجواب، ومعاهم كود جاهز.</p>
+    <p class="updated">آخر تحديث: {{UPDATED}}</p>
+  </header>
+
+  <section class="cards">
+    <article class="card best">
+      <span class="badge">ننصح بيه</span>
+      <h2>منبّه الفجر</h2>
+      <p>كل موبايل يرن لوحده وقت الفجر، حتى لو صامت والشاشة مقفولة. مجاني، من غير خط ولا رصيد ولا نت.</p>
+      <ul class="meta">
+        <li>{{ALARM_Q}} سؤال</li>
+        <li>{{ALARM_P}} صفحات</li>
+        <li>Kotlin · Flutter · React Native</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="pdf/fajr-alarm-guide.pdf" download>⬇ حمّل PDF</a>
+        <a class="btn" href="guides/alarm.html">اقرأ على الموقع</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>رنّات الفجر</h2>
+      <p>موبايلك يرن على صحابك واحد ورا التاني وقت الفجر: رنّة، يقفل، واللي بعده.</p>
+      <ul class="meta">
+        <li>{{RINGS_Q}} سؤال</li>
+        <li>{{RINGS_P}} صفحات</li>
+        <li>Tasker · Kotlin</li>
+        <li class="warn">مع ناس موافقين بس</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="pdf/fajr-rings-guide.pdf" download>⬇ حمّل PDF</a>
+        <a class="btn" href="guides/rings.html">اقرأ على الموقع</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="box">
+    <h2>أبدأ بأنهي واحد؟</h2>
+    <ul>
+      <li><b>لو الناس هتنزّل التطبيق:</b> "منبّه الفجر". أسهل وأرخص، وبيرن والموبايل صامت.</li>
+      <li><b>لو عايز ترن على ناس من غير ما ينزّلوا حاجة:</b> "رنّات الفجر".</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>الجديد في الموقع</h2>
+    <div class="update"><b>٢٢ ديسمبر ٢٠٢٦</b> — النسخة الأولى: دليل "منبّه الفجر" ودليل "رنّات الفجر".</div>
+    <p style="color: var(--muted); font-size: 15px; margin-top: 8px;">كل ما نضيف سؤال أو نصلّح حاجة، الـ PDF اللي هنا بيتحدّث معاه. لو معاك نسخة قديمة، نزّلها تاني من هنا.</p>
+  </section>
+
+  <section class="box sadaqa">
+    <h2>خُد وانشر</h2>
+    <p>الموقع ده صدقة جارية. استخدم الشرح والكود في تطبيقك، وابعته لأي حد ممكن يستفيد، من غير ما تستأذن.</p>
+    <p class="dua">ولو استفدت، ادعي لكل اللي شارك فيه 🤲</p>
+  </section>
+
+  <footer>
+    المصدر مفتوح على <a href="https://github.com/dobydragon/fajr-wakeup-guide">GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
